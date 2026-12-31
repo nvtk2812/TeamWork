@@ -1,0 +1,173 @@
+:root {
+  /* Bảng màu "Sổ Minh Bạch Học Thuật" của workTeam */
+  --bg-page: #f6f4ee;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #f1eee6;
+  --bg-surface-tinted: #eaf3f1;
+
+  --ink-primary: #17202a;
+  --ink-secondary: #3f4d5a;
+  --ink-muted: #556270;
+
+  --brand: #0f5c58;
+  --brand-hover: #0a4643;
+  --brand-soft: #e2f1ef;
+  --brand-ink: #0b4744;
+
+  --status-active-bg: #e2f1ef;
+  --status-active-ink: #0b4d49;
+  --status-draft-bg: #fdf1d6;
+  --status-draft-ink: #7d4707;
+  --status-closed-bg: #e9ecef;
+  --status-closed-ink: #343f4b;
+
+  --work-todo-bg: #eef0f3;
+  --work-todo-ink: #3d4854;
+  --work-progress-bg: #e3eff9;
+  --work-progress-ink: #124a7a;
+  --work-submitted-bg: #ede8fb;
+  --work-submitted-ink: #4b2b99;
+  --work-revision-bg: #fde9e7;
+  --work-revision-ink: #942318;
+  --work-approved-bg: #e1f2e9;
+  --work-approved-ink: #145c36;
+
+  --notice-bg: #fdf4e3;
+  --notice-ink: #703e06;
+  --notice-ring: rgba(140, 82, 13, 0.22);
+
+  /* Bóng phân lớp thay cho viền thô */
+  --shadow-card:
+    0 0 0 1px rgba(23, 32, 42, 0.08),
+    0 1px 2px -1px rgba(23, 32, 42, 0.07),
+    0 4px 12px 0 rgba(23, 32, 42, 0.04);
+  --shadow-card-hover:
+    0 0 0 1px rgba(15, 92, 88, 0.26),
+    0 4px 10px -2px rgba(23, 32, 42, 0.09),
+    0 10px 24px -4px rgba(15, 92, 88, 0.09);
+  --shadow-control:
+    0 0 0 1px rgba(23, 32, 42, 0.12),
+    0 1px 2px 0 rgba(23, 32, 42, 0.04);
+  --shadow-inset: inset 0 0 0 1px rgba(23, 32, 42, 0.08);
+
+  /* Bo góc đồng tâm (outer = inner + padding) */
+  --radius-card: 16px;
+  --radius-panel: 12px;
+  --radius-control: 10px;
+  --radius-pill: 999px;
+
+  /* Kiểu chữ hệ thống hỗ trợ đầy đủ tiếng Việt, không tải tài nguyên mạng ngoài */
+  --font-sans:
+    'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-mono:
+    'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Thang cỡ chữ co giãn gọn từ 320px đến desktop */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.25rem + 1.2vw, 2rem);
+
+  /* Khoảng cách & bố cục */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --container-max: 1080px;
+
+  /* Tiêu điểm bàn phím rõ ràng */
+  --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px #0f5c58;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--bg-page);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.55;
+  color: var(--ink-primary);
+  background-color: var(--bg-page);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes surface-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
