@@ -20,6 +20,7 @@ interface ProjectDashboardProps {
   readonly statusFilter: ProjectStatusFilter;
   readonly onChangeStatusFilter: (nextFilter: ProjectStatusFilter) => void;
   readonly onToggleEmptyPreview: () => void;
+  readonly onSelectProject: (projectId: string) => void;
 }
 
 const FILTER_OPTIONS: readonly {
@@ -68,6 +69,7 @@ export function ProjectDashboard({
   statusFilter,
   onChangeStatusFilter,
   onToggleEmptyPreview,
+  onSelectProject,
 }: ProjectDashboardProps) {
   const activeCount = countByStatus(projects, 'active');
   const draftCount = countByStatus(projects, 'draft');
@@ -97,7 +99,7 @@ export function ProjectDashboard({
           </h1>
           <p className="dashboard-subtitle">
             Danh sách các phòng bài tập nhóm mẫu lưu tạm trong bộ nhớ trình
-            duyệt.
+            duyệt. Chọn một dự án để xem cấu trúc mốc, đầu việc và thành viên.
           </p>
         </div>
 
@@ -270,6 +272,32 @@ export function ProjectDashboard({
                       </dd>
                     </div>
                   </dl>
+
+                  <div className="project-card-footer">
+                    <button
+                      type="button"
+                      className="btn-primary project-card-action"
+                      data-project-trigger={project.id}
+                      aria-label={`Xem chi tiết dự án ${project.title}`}
+                      onClick={() => onSelectProject(project.id)}
+                    >
+                      <span>Xem chi tiết dự án</span>
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M3.5 8h9" />
+                        <path d="M8.5 3.5 13 8l-4.5 4.5" />
+                      </svg>
+                    </button>
+                  </div>
                 </article>
               );
             })}
