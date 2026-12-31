@@ -5,9 +5,8 @@ Khung giao diện web cho **workTeam** xây dựng bằng **React**, **TypeScrip
 > **Phạm vi Phase 1:** Màn hình **“Dự án của tôi”** và **Chi tiết dự án** chạy hoàn toàn bằng dữ liệu mẫu trong bộ nhớ trình duyệt (tải lại trang sẽ khôi phục về ban đầu). Chưa có backend, cơ sở dữ liệu, xác thực, phân quyền máy chủ hay tính công/điểm thật. Không dùng AI, chat hoặc dịch vụ ngoài.
 
 ## 1. Yêu cầu môi trường
-- **Node.js:** `>= 22.12.0` (đã kiểm chứng trên `Node v26.5.0`)
-- **npm:** `12.x` (đã kiểm chứng trên `npm 12.2.3`)
-- Chỉ dùng duy nhất `npm` với tệp khóa `frontend/package-lock.json`.
+- **Môi trường đã kiểm chứng:** `Node.js 26.5.0` và `npm 12.2.3`.
+- Chỉ dùng duy nhất `npm` với tệp khóa `frontend/package-lock.json` (một số gói trong lockfile như `eslint`, `hashery`, `hookified` và `npm 12.2.3` yêu cầu phiên bản Node cao hơn `22.12`, nên không khẳng định chạy được trên `Node 22.12`).
 
 ## 2. Lệnh chạy từ thư mục `frontend/`
 

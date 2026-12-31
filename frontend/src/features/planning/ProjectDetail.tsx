@@ -91,6 +91,12 @@ function TaskCard({ task, members, weightScopeLabel }: TaskCardProps) {
                       </span>
                     </div>
                   </div>
+                  <p className="subtask-deliverable">
+                    <span className="subtask-deliverable-label">
+                      Sản phẩm nộp (mẫu):
+                    </span>{' '}
+                    {subtask.deliverable}
+                  </p>
                   <div className="subtask-meta">
                     <span>
                       Thực hiện:{' '}

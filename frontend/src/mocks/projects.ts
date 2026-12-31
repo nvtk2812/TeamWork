@@ -123,7 +123,7 @@ export const SAMPLE_PROJECTS: readonly SampleProject[] = [
         assigneeIds: ['d-truc'],
         weightPercent: 35,
         dueAt: '2026-04-10T23:59:00+07:00',
-        status: 'in_progress',
+        status: 'todo',
         subtasks: [],
       },
       {
