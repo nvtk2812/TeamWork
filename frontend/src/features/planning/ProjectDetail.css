@@ -389,6 +389,19 @@
   flex: 1 1 180px;
 }
 
+.subtask-deliverable {
+  font-size: var(--text-xs);
+  line-height: 1.45;
+  color: var(--ink-primary);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.subtask-deliverable-label {
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
 .subtask-meta {
   font-size: var(--text-xs);
   color: var(--ink-secondary);

@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react';
+
 import type {
   ProjectStatus,
   ProjectStatusFilter,
@@ -71,10 +73,28 @@ export function ProjectDashboard({
   onToggleEmptyPreview,
   onSelectProject,
 }: ProjectDashboardProps) {
+  const emptyToggleButtonRef = useRef<HTMLButtonElement>(null);
+  const shouldFocusEmptyToggleRef = useRef(false);
+
   const activeCount = countByStatus(projects, 'active');
   const draftCount = countByStatus(projects, 'draft');
   const closedCount = countByStatus(projects, 'closed');
   const visibleProjects = filterProjectsByStatus(projects, statusFilter);
+
+  // Giữ tiêu điểm trên nút chuyển trạng thái phía trên khi khối trống vừa biến mất
+  useEffect(() => {
+    if (isEmptyPreview || !shouldFocusEmptyToggleRef.current) {
+      return;
+    }
+
+    shouldFocusEmptyToggleRef.current = false;
+    emptyToggleButtonRef.current?.focus();
+  }, [isEmptyPreview]);
+
+  const handleRestoreFromEmptyState = () => {
+    shouldFocusEmptyToggleRef.current = true;
+    onToggleEmptyPreview();
+  };
 
   const countForFilter = (filterValue: ProjectStatusFilter): number => {
     switch (filterValue) {
@@ -105,20 +125,20 @@ export function ProjectDashboard({
 
         <dl className="dashboard-metrics" aria-label="Tóm tắt danh sách mẫu">
           <div className="metric-tile">
-            <dd className="metric-value tabular-nums">{projects.length}</dd>
             <dt className="metric-label">Tổng dự án mẫu</dt>
+            <dd className="metric-value tabular-nums">{projects.length}</dd>
           </div>
           <div className="metric-tile">
-            <dd className="metric-value tabular-nums">{activeCount}</dd>
             <dt className="metric-label">Đang thực hiện</dt>
+            <dd className="metric-value tabular-nums">{activeCount}</dd>
           </div>
           <div className="metric-tile">
-            <dd className="metric-value tabular-nums">{draftCount}</dd>
             <dt className="metric-label">Bản nháp</dt>
+            <dd className="metric-value tabular-nums">{draftCount}</dd>
           </div>
           <div className="metric-tile">
-            <dd className="metric-value tabular-nums">{closedCount}</dd>
             <dt className="metric-label">Đã đóng</dt>
+            <dd className="metric-value tabular-nums">{closedCount}</dd>
           </div>
         </dl>
       </section>
@@ -152,6 +172,7 @@ export function ProjectDashboard({
 
         <div className="dashboard-controls-end">
           <button
+            ref={emptyToggleButtonRef}
             type="button"
             className="btn-secondary"
             onClick={onToggleEmptyPreview}
@@ -193,7 +214,7 @@ export function ProjectDashboard({
               <button
                 type="button"
                 className="btn-primary"
-                onClick={onToggleEmptyPreview}
+                onClick={handleRestoreFromEmptyState}
               >
                 Khôi phục danh sách mẫu
               </button>
