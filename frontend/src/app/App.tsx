@@ -1,6 +1,21 @@
+import { useCallback, useState } from 'react';
+
+import type { ProjectStatusFilter } from '../types/project.ts';
+import { SAMPLE_PROJECTS } from '../mocks/projects.ts';
+import { ProjectDashboard } from '../features/dashboard/ProjectDashboard.tsx';
 import './app.css';
 
 export function App() {
+  const [isEmptyPreview, setIsEmptyPreview] = useState(false);
+  const [statusFilter, setStatusFilter] = useState<ProjectStatusFilter>('all');
+
+  const activeProjects = isEmptyPreview ? [] : SAMPLE_PROJECTS;
+
+  const handleToggleEmptyPreview = useCallback(() => {
+    setIsEmptyPreview((previous) => !previous);
+    setStatusFilter('all');
+  }, []);
+
   return (
     <div className="app-shell">
       <a className="skip-link" href="#main-content">
@@ -49,9 +64,13 @@ export function App() {
       </aside>
 
       <main id="main-content" className="site-main">
-        <h1 id="dashboard-heading" className="dashboard-title">
-          Dự án của tôi
-        </h1>
+        <ProjectDashboard
+          projects={activeProjects}
+          isEmptyPreview={isEmptyPreview}
+          statusFilter={statusFilter}
+          onChangeStatusFilter={setStatusFilter}
+          onToggleEmptyPreview={handleToggleEmptyPreview}
+        />
       </main>
 
       <footer className="site-footer">
